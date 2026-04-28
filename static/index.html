@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Airline Reservation - Home</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Welcome to the Airline Reservation System</h1>
+  </header>
+
+  <main>
+    <nav>
+      <a href="{{ url_for('login') }}">Login</a> |
+      <a href="{{ url_for('booking') }}">Book a Flight</a> |
+      <a href="{{ url_for('reservations') }}">My Reservations</a>
+    </nav>
+    <p>Please log in to book or manage your reservations.</p>
+  </main>
+</body>
+</html>

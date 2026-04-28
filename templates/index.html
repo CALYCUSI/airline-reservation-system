@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Airline Reservation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Welcome to SkyFly Airlines</h1>
+    <nav>
+        <a href="{{ url_for('login') }}">Login</a> |
+        <a href="{{ url_for('booking') }}">Book a Flight</a> |
+        <a href="{{ url_for('reservations') }}">View Reservations</a>
+    </nav>
+    <p>Book your next trip easily and quickly with our online reservation system.</p>
+</body>
+</html>

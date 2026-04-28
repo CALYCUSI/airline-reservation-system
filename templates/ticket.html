@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Ticket - SkyFly Airlines</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: indigo;
+            color: peachpuff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 36px 20px;
+        }
+
+        .ticket {
+            width: 100%;
+            max-width: 640px;
+            background: purple;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid darkorange;
+            box-shadow: 0 0 50px black;
+        }
+
+        /* orange header strip */
+        .ticket-header {
+            background: darkorange;
+            padding: 18px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .t-logo { font-size: 22px; font-weight: bold; color: indigo; letter-spacing: 2px; }
+        .t-type { font-size: 11px; font-weight: bold; color: indigo; text-transform: uppercase; letter-spacing: 2px; opacity: 0.7; }
+
+        .ticket-body { padding: 24px 28px; }
+
+        /* route section at top */
+        .route-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 18px;
+            border-bottom: 1px dashed rebeccapurple;
+        }
+
+        .airport-block { flex: 1; }
+        .airport-block .code { font-size: 38px; font-weight: bold; color: peachpuff; line-height: 1; }
+        .airport-block .city { font-size: 13px; color: moccasin; margin-top: 4px; }
+        .airport-block .airport { font-size: 11px; color: thistle; margin-top: 2px; }
+
+        .middle { flex: 1; text-align: center; }
+        .middle .plane { font-size: 22px; color: darkorange; }
+        .middle .line { height: 1px; background: rebeccapurple; margin: 6px 0; }
+        .middle .airline { font-size: 11px; color: thistle; }
+
+        /* lead passenger name box */
+        .pax-highlight {
+            background: indigo;
+            border: 1px solid darkorange;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pax-icon { font-size: 22px; }
+        .pax-name { font-size: 18px; font-weight: bold; color: darkorange; }
+        .pax-sub { font-size: 12px; color: moccasin; margin-top: 2px; }
+
+        /* date/time section */
+        .date-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .flight-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .d-item .d-label {
+            font-size: 10px;
+            color: thistle;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .d-item .d-val { font-size: 14px; font-weight: bold; color: peachpuff; }
+        .d-item .d-val.orange { color: darkorange; }
+        .d-item .d-val.gold { color: gold; }
+        .d-item .d-val.green { color: limegreen; }
+
+        /* tear line divider */
+        .tear {
+            display: flex;
+            align-items: center;
+            margin: 4px -28px 18px;
+        }
+
+        .tear-circle { width: 26px; height: 26px; border-radius: 50%; background: indigo; flex-shrink: 0; }
+        .tear-line { flex: 1; border-top: 2px dashed rebeccapurple; }
+
+        /* extras like class baggage meal */
+        .extras {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            background: indigo;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+        }
+
+        .extra-item .e-label { font-size: 10px; color: thistle; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 4px; }
+        .extra-item .e-val { font-size: 13px; font-weight: bold; color: peachpuff; }
+
+        /* all passengers list */
+        .all-passengers {
+            background: indigo;
+            border: 1px solid rebeccapurple;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+        }
+
+        .all-passengers h4 { font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: darkorange; margin-bottom: 10px; }
+
+        .pax-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            border-bottom: 1px solid rebeccapurple;
+            font-size: 13px;
+        }
+
+        .pax-row:last-child { border-bottom: none; }
+        .pax-row .p-name { font-weight: bold; color: peachpuff; }
+        .pax-row .p-age { color: thistle; font-size: 12px; }
+
+        /* payment row */
+        .payment-row {
+            background: indigo;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pay-item .pay-label { font-size: 10px; color: thistle; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+        .pay-item .pay-val { font-size: 13px; font-weight: bold; color: peachpuff; }
+        .pay-total { font-size: 30px; font-weight: bold; color: darkorange; }
+
+        /* barcode decoration */
+        .barcode {
+            text-align: center;
+            padding: 12px 0 4px;
+        }
+
+        .barcode-lines { display: flex; justify-content: center; gap: 2px; margin-bottom: 7px; }
+        .barcode-lines span { display: inline-block; height: 38px; background: moccasin; }
+        .booking-code { font-family: monospace; font-size: 13px; color: thistle; letter-spacing: 3px; }
+
+        /* footer buttons */
+        .ticket-footer {
+            padding: 16px 28px;
+            border-top: 1px solid rebeccapurple;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: indigo;
+        }
+
+        .footer-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            transition: background 0.2s;
+        }
+
+        .footer-btn.main { background: darkorange; color: indigo; }
+        .footer-btn.main:hover { background: orangered; color: white; }
+        .footer-btn.alt { background: rebeccapurple; color: moccasin; border: 1px solid darkorange; }
+        .footer-btn.alt:hover { background: purple; }
+
+        @media (max-width: 500px) {
+            .date-grid { grid-template-columns: 1fr; }
+            .flight-grid { grid-template-columns: 1fr 1fr; }
+            .extras { grid-template-columns: 1fr 1fr; }
+            .airport-block .code { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="ticket">
+
+        <div class="ticket-header">
+            <div class="t-logo">✈ SKYFLY</div>
+            <div class="t-type">Boarding Pass</div>
+        </div>
+
+        <div class="ticket-body">
+
+            <!-- route display -->
+            <div class="route-section">
+                <div class="airport-block">
+                    <div class="code">{{ booking.origin[:3]|upper if booking.origin else '--' }}</div>
+                    <div class="city">{{ booking.origin or '--' }}</div>
+                    <div class="airport">{{ booking.origin_airport or '' }}</div>
+                </div>
+                <div class="middle">
+                    <div class="plane">✈</div>
+                    <div class="line"></div>
+                    <div class="airline">{{ booking.airline_name }}</div>
+                </div>
+                <div class="airport-block" style="text-align: right;">
+                    <div class="code">{{ booking.destination[:3]|upper if booking.destination else '--' }}</div>
+                    <div class="city">{{ booking.destination or '--' }}</div>
+                    <div class="airport">{{ booking.destination_airport or '' }}</div>
+                </div>
+            </div>
+
+            <!-- lead passenger name highlighted -->
+            <div class="pax-highlight">
+                <div class="pax-icon">👤</div>
+                <div>
+                    <div class="pax-name">{{ booking.passenger_name or 'Passenger' }}</div>
+                    <div class="pax-sub">Lead passenger · Booking #{{ booking.booking_id }}</div>
+                </div>
+            </div>
+
+            <!-- departure and arrival dates/times -->
+            <div class="date-grid">
+                <div class="d-item">
+                    <span class="d-label">✈ Departure</span>
+                    <span class="d-val orange">{{ booking.departure_time or '--' }}</span>
+                </div>
+                <div class="d-item">
+                    <span class="d-label">🛬 Arrival</span>
+                    <span class="d-val orange">{{ booking.arrival_time or '--' }}</span>
+                </div>
+                <div class="d-item">
+                    <span class="d-label">📅 Travel Date</span>
+                    <span class="d-val">{{ booking.booking_date_display or '--' }}</span>
+                </div>
+                <div class="d-item">
+                    <span class="d-label">🔄 Return Date</span>
+                    <span class="d-val">
+                        {% if booking.return_date %}
+                            {% if booking.return_date.strftime is defined %}
+                                {{ booking.return_date.strftime('%d %b %Y') }}
+                            {% else %}
+                                {{ booking.return_date }}
+                            {% endif %}
+                        {% else %}
+                            One Way
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+
+            <!-- flight info -->
+            <div class="flight-grid">
+                <div class="d-item">
+                    <span class="d-label">Flight</span>
+                    <span class="d-val">SKY-{{ booking.flight_id }}</span>
+                </div>
+                <div class="d-item">
+                    <span class="d-label">Seat</span>
+                    <span class="d-val gold">{{ booking.seat_number or 'TBA' }}</span>
+                </div>
+                <div class="d-item">
+                    <span class="d-label">Status</span>
+                    <span class="d-val green">{{ booking.status }}</span>
+                </div>
+            </div>
+
+            <!-- tear line -->
+            <div class="tear">
+                <div class="tear-circle"></div>
+                <div class="tear-line"></div>
+                <div class="tear-circle"></div>
+            </div>
+
+            <!-- class baggage meal -->
+            <div class="extras">
+                <div class="extra-item">
+                    <span class="e-label">Travel Class</span>
+                    <span class="e-val">{{ booking.travel_class or 'Economy' }}</span>
+                </div>
+                <div class="extra-item">
+                    <span class="e-label">Baggage</span>
+                    <span class="e-val">
+                        {% if booking.baggage and booking.baggage != '0' %}
+                            {{ booking.baggage }} kg
+                        {% else %}
+                            Hand luggage only
+                        {% endif %}
+                    </span>
+                </div>
+                <div class="extra-item">
+                    <span class="e-label">Meal</span>
+                    <span class="e-val">{{ booking.meal or 'Standard' }}</span>
+                </div>
+            </div>
+
+            <!-- list of all passengers -->
+            {% if passengers and passengers|length > 0 %}
+            <div class="all-passengers">
+                <h4>All Passengers ({{ passengers|length }})</h4>
+                {% for p in passengers %}
+                <div class="pax-row">
+                    <span class="p-name">{{ loop.index }}. {{ p.name }}</span>
+                    <span class="p-age">Age: {{ p.age or '--' }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- payment summary -->
+            <div class="payment-row">
+                <div class="pay-item">
+                    <div class="pay-label">Payment Method</div>
+                    <div class="pay-val">{{ payment.payment_method if payment else '--' }}</div>
+                </div>
+                <div class="pay-item">
+                    <div class="pay-label">Payment Status</div>
+                    <div class="pay-val">{{ payment.payment_status if payment else '--' }}</div>
+                </div>
+                <div class="pay-total">
+                    {% if payment %}€{{ "%.2f"|format(payment.amount|float) }}{% else %}--{% endif %}
+                </div>
+            </div>
+
+            <!-- decorative barcode -->
+            <div class="barcode">
+                <div class="barcode-lines">
+                    {% for w in [3,1,2,1,4,1,2,3,1,2,1,3,2,1,4,1,2,1,3,2,1,2,1,3,1,4,2,1,3,1,2,1,4,1,3] %}
+                    <span style="width: {{ w }}px;"></span>
+                    {% endfor %}
+                </div>
+                <div class="booking-code">SKY-{{ '%06d'|format(booking.booking_id) }}</div>
+            </div>
+
+        </div>
+
+        <div class="ticket-footer">
+            <a href="{{ url_for('reservations') }}" class="footer-btn main">← My Reservations</a>
+            <a href="{{ url_for('booking') }}" class="footer-btn alt">Book Another Flight</a>
+        </div>
+
+    </div>
+</body>
+</html>

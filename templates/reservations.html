@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reservations - SkyFly Airlines</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(rgba(75, 0, 130, 0.9), rgba(75, 0, 130, 0.9)),
+                        url('https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1470&q=80')
+                        no-repeat center center fixed;
+            background-size: cover;
+            color: peachpuff;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: black;
+            padding: 14px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid darkorange;
+        }
+
+        .nav-logo { color: darkorange; font-weight: bold; font-size: 18px; }
+        nav a { color: moccasin; margin-left: 18px; text-decoration: none; font-size: 14px; }
+        nav a:hover { color: darkorange; }
+
+        .page-wrap {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 34px 40px 60px;
+        }
+
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 26px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .top-row h1 { font-size: 1.9rem; color: darkorange; }
+
+        .new-btn {
+            padding: 10px 20px;
+            background: darkorange;
+            border: none;
+            border-radius: 8px;
+            color: indigo;
+            font-weight: bold;
+            font-size: 14px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .new-btn:hover { background: orangered; color: white; }
+
+        .success-msg {
+            background: darkgreen;
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: peachpuff;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        /* each booking card */
+        .booking-card {
+            background: indigo;
+            border: 1px solid rebeccapurple;
+            border-left: 5px solid darkorange;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 18px;
+            transition: border-color 0.2s;
+        }
+
+        .booking-card:hover { border-color: darkorange; }
+
+        .card-top {
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rebeccapurple;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .booking-ref { font-size: 15px; font-weight: bold; color: darkorange; }
+        .airline-info { font-size: 12px; color: moccasin; margin-top: 3px; }
+
+        .status-tag {
+            padding: 4px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .confirmed { background: darkgreen; color: white; }
+        .pending { background: darkorange; color: indigo; }
+        .cancelled { background: darkred; color: white; }
+
+        .route-strip {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: black;
+            border-bottom: 1px solid rebeccapurple;
+        }
+
+        .city-big { font-size: 20px; font-weight: bold; color: peachpuff; }
+        .city-name { font-size: 11px; color: thistle; margin-top: 2px; }
+        .mid-arrow { flex: 1; text-align: center; color: darkorange; font-size: 18px; }
+
+        .card-info {
+            padding: 16px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 14px;
+        }
+
+        .info-item .i-label {
+            font-size: 10px;
+            color: thistle;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .info-item .i-val { font-size: 13px; font-weight: bold; color: peachpuff; }
+        .info-item .i-val.gold { color: gold; }
+
+        .card-actions {
+            padding: 12px 20px;
+            border-top: 1px solid rebeccapurple;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .action-link {
+            padding: 7px 15px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            border: 1px solid rebeccapurple;
+            background: transparent;
+            color: moccasin;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .action-link:hover { border-color: darkorange; color: darkorange; }
+
+        .action-link.ticket { border-color: darkgreen; color: limegreen; }
+        .action-link.ticket:hover { background: darkgreen; color: white; }
+
+        /* empty state when no bookings */
+        .no-bookings {
+            text-align: center;
+            padding: 60px 20px;
+            background: indigo;
+            border: 1px dashed rebeccapurple;
+            border-radius: 14px;
+        }
+
+        .no-bookings .icon { font-size: 48px; display: block; margin-bottom: 14px; }
+        .no-bookings p { color: moccasin; font-size: 16px; margin-bottom: 18px; }
+
+        @media (max-width: 600px) {
+            nav { padding: 12px 20px; }
+            .page-wrap { padding: 22px 16px 40px; }
+            .card-info { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-logo">✈ SKYFLY</div>
+        <div>
+            <a href="{{ url_for('booking') }}">Book a Flight</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="page-wrap">
+        <div class="top-row">
+            <h1>🧾 My Reservations</h1>
+            <a href="{{ url_for('booking') }}" class="new-btn">+ Book New Flight</a>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for msg in messages %}
+                    <div class="success-msg">✅ {{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if bookings and bookings|length > 0 %}
+            {% for b in bookings %}
+            <div class="booking-card">
+
+                <div class="card-top">
+                    <div>
+                        <div class="booking-ref">Booking #{{ b.booking_id }}</div>
+                        <div class="airline-info">{{ b.airline_name }} · Flight SKY-{{ b.flight_id }}</div>
+                    </div>
+                    {% if b.status == 'Confirmed' %}
+                        <span class="status-tag confirmed">✅ Confirmed</span>
+                    {% elif b.status == 'Cancelled' %}
+                        <span class="status-tag cancelled">❌ Cancelled</span>
+                    {% else %}
+                        <span class="status-tag pending">⏳ Pending</span>
+                    {% endif %}
+                </div>
+
+                <div class="route-strip">
+                    <div>
+                        <div class="city-big">{{ b.origin[:3]|upper if b.origin else '--' }}</div>
+                        <div class="city-name">{{ b.origin or '--' }}</div>
+                    </div>
+                    <div class="mid-arrow">─── ✈ ───</div>
+                    <div>
+                        <div class="city-big">{{ b.destination[:3]|upper if b.destination else '--' }}</div>
+                        <div class="city-name">{{ b.destination or '--' }}</div>
+                    </div>
+                </div>
+
+                <div class="card-info">
+                    <div class="info-item">
+                        <span class="i-label">Passenger</span>
+                        <span class="i-val">{{ b.passenger_name or '--' }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="i-label">Travel Date</span>
+                        <span class="i-val">{{ b.booking_date or '--' }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="i-label">Return Date</span>
+                        <span class="i-val">{{ b.return_date or 'One Way' }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="i-label">Seat</span>
+                        <span class="i-val">{{ b.seat_number or 'TBA' }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="i-label">Class</span>
+                        <span class="i-val">{{ b.travel_class or 'Economy' }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="i-label">Baggage</span>
+                        <span class="i-val">
+                            {% if b.baggage and b.baggage != '0' %}
+                                {{ b.baggage }} kg
+                            {% else %}
+                                Hand luggage only
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div class="info-item">
+                        <span class="i-label">Meal</span>
+                        <span class="i-val">{{ b.meal or 'Standard' }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="i-label">Amount Paid</span>
+                        <span class="i-val gold">
+                            {% if b.amount %}€{{ "%.2f"|format(b.amount|float) }}{% else %}--{% endif %}
+                        </span>
+                    </div>
+                    <div class="info-item">
+                        <span class="i-label">Payment</span>
+                        <span class="i-val">{{ b.payment_method or '--' }}</span>
+                    </div>
+                </div>
+
+                <div class="card-actions">
+                    <a href="{{ url_for('ticket', booking_id=b.booking_id) }}" class="action-link ticket">
+                        🎫 View Ticket
+                    </a>
+                    <a href="{{ url_for('booking') }}" class="action-link">✈ Book Another</a>
+                </div>
+
+            </div>
+            {% endfor %}
+
+        {% else %}
+            <div class="no-bookings">
+                <span class="icon">🎫</span>
+                <p>You have no reservations yet.</p>
+                <a href="{{ url_for('booking') }}" class="new-btn">Book Your First Flight</a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
