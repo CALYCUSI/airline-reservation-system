@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Routes - SkyFly Airlines</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: indigo;
+            color: peachpuff;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: black;
+            padding: 14px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid darkorange;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-logo { color: darkorange; font-weight: bold; font-size: 20px; }
+        nav a { color: moccasin; margin-left: 20px; text-decoration: none; font-size: 14px; }
+        nav a:hover { color: darkorange; }
+        nav a.active { color: darkorange; }
+
+        .page-wrap { max-width: 1200px; margin: 0 auto; padding: 34px 40px 60px; }
+
+        .page-title { margin-bottom: 26px; }
+        .page-title h1 { font-size: 2rem; color: darkorange; margin-bottom: 5px; }
+        .page-title p { color: moccasin; font-size: 14px; }
+
+        /* stats row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .stat-box {
+            background: purple;
+            border: 1px solid rebeccapurple;
+            border-radius: 12px;
+            padding: 18px 20px;
+        }
+
+        .stat-box .s-num { font-size: 28px; font-weight: bold; color: darkorange; margin-bottom: 4px; }
+        .stat-box .s-label { font-size: 12px; color: moccasin; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* region filter tabs */
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 7px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            border: 1px solid rebeccapurple;
+            color: moccasin;
+            background: transparent;
+            transition: all 0.2s;
+        }
+
+        .filter-tab.active { background: darkorange; color: indigo; border-color: darkorange; }
+        .filter-tab:hover { border-color: darkorange; color: darkorange; }
+
+        /* search input */
+        .search-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            align-items: center;
+        }
+
+        .route-search {
+            padding: 10px 14px;
+            border-radius: 9px;
+            border: 1px solid rebeccapurple;
+            background: purple;
+            color: peachpuff;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            outline: none;
+            width: 300px;
+            transition: border-color 0.2s;
+        }
+
+        .route-search:focus { border-color: darkorange; }
+        .route-search::placeholder { color: thistle; }
+        .result-count { font-size: 13px; color: thistle; }
+
+        /* route cards grid */
+        .routes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 16px;
+        }
+
+        .route-card {
+            background: purple;
+            border: 1px solid rebeccapurple;
+            border-radius: 14px;
+            padding: 20px;
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.1s;
+        }
+
+        .route-card:hover { border-color: darkorange; transform: translateY(-2px); }
+
+        /* region badge */
+        .region-badge {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 10px;
+        }
+
+        .badge-europe { background: rgba(0, 150, 255, 0.2); color: lightskyblue; border: 1px solid rgba(0, 150, 255, 0.3); }
+        .badge-middleeast { background: rgba(240, 165, 0, 0.2); color: darkorange; border: 1px solid rgba(240, 165, 0, 0.3); }
+        .badge-asia { background: rgba(255, 80, 80, 0.2); color: tomato; border: 1px solid rgba(255, 80, 80, 0.3); }
+        .badge-americas { background: rgba(0, 200, 120, 0.2); color: limegreen; border: 1px solid rgba(0, 200, 120, 0.3); }
+        .badge-other { background: rgba(200, 200, 200, 0.1); color: thistle; border: 1px solid rebeccapurple; }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 14px;
+        }
+
+        .rc-airline { font-size: 14px; font-weight: bold; color: peachpuff; }
+        .rc-flightnum { font-size: 11px; color: thistle; margin-top: 3px; }
+
+        .rc-price .from-price { font-size: 20px; font-weight: bold; color: limegreen; }
+        .rc-price .from-label { font-size: 11px; color: thistle; }
+
+        .rc-route {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .rc-city { flex: 1; }
+        .rc-city .big { font-size: 24px; font-weight: bold; color: peachpuff; }
+        .rc-city .small { font-size: 12px; color: thistle; margin-top: 2px; }
+
+        .rc-arrow { text-align: center; color: darkorange; font-size: 14px; }
+        .rc-arrow .dots { font-size: 10px; color: rebeccapurple; letter-spacing: 2px; }
+
+        .rc-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            padding-top: 12px;
+            border-top: 1px solid rebeccapurple;
+        }
+
+        .rc-detail .rd-label { font-size: 10px; color: thistle; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 3px; }
+        .rc-detail .rd-val { font-size: 12px; font-weight: bold; color: peachpuff; }
+
+        .book-now-btn {
+            display: block;
+            width: 100%;
+            margin-top: 14px;
+            padding: 10px;
+            background: darkorange;
+            border: none;
+            border-radius: 9px;
+            color: indigo;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .book-now-btn:hover { background: orangered; color: white; }
+
+        .nothing-found {
+            text-align: center;
+            padding: 50px;
+            color: thistle;
+            grid-column: 1 / -1;
+        }
+
+        .nothing-found span { font-size: 40px; display: block; margin-bottom: 10px; }
+
+        @media (max-width: 800px) {
+            nav { padding: 14px 20px; }
+            .page-wrap { padding: 24px 20px 40px; }
+            .stats-row { grid-template-columns: 1fr 1fr; }
+            .routes-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-logo">✈ SKYFLY</div>
+        <div>
+            <a href="{{ url_for('booking') }}">Book Flight</a>
+            <a href="{{ url_for('routes') }}" class="active">All Routes</a>
+            <a href="{{ url_for('reservations') }}">My Reservations</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="page-wrap">
+        <div class="page-title">
+            <h1>✈ All Available Routes</h1>
+            <p>Browse every flight we operate — click Book Now to go straight to the booking page</p>
+        </div>
+
+        <!-- stats bar -->
+        <div class="stats-row">
+            <div class="stat-box">
+                <div class="s-num">{{ routes|length }}</div>
+                <div class="s-label">Total Flights</div>
+            </div>
+            <div class="stat-box">
+                <div class="s-num">{{ airlines|length }}</div>
+                <div class="s-label">Airlines</div>
+            </div>
+            <div class="stat-box">
+                <div class="s-num">{{ airports|length }}</div>
+                <div class="s-label">Airports</div>
+            </div>
+            <div class="stat-box">
+                <div class="s-num">€{{ min_price }}</div>
+                <div class="s-label">Lowest Fare</div>
+            </div>
+        </div>
+
+        <!-- region filter buttons -->
+        <div class="filter-tabs">
+            <button class="filter-tab active" onclick="setRegion('ALL', this)">All Regions</button>
+            <button class="filter-tab" onclick="setRegion('Europe', this)">🇪🇺 Europe</button>
+            <button class="filter-tab" onclick="setRegion('Middle East', this)">🌍 Middle East</button>
+            <button class="filter-tab" onclick="setRegion('Asia', this)">🌏 Asia</button>
+            <button class="filter-tab" onclick="setRegion('Americas', this)">🌎 Americas</button>
+        </div>
+
+        <!-- text search -->
+        <div class="search-row">
+            <input class="route-search" type="text" id="route_search"
+                   placeholder="🔍  Search by city or airline..." oninput="filterCards()">
+            <span class="result-count" id="result_count">{{ routes|length }} routes</span>
+        </div>
+
+        <!-- route cards -->
+        <div class="routes-grid" id="routes_grid">
+            {% for r in routes %}
+            <div class="route-card"
+                 data-origin="{{ r.origin }}"
+                 data-dest="{{ r.destination }}"
+                 data-airline="{{ r.airline_name }}"
+                 data-region="{{ r.region }}"
+                 data-origin-region="{{ r.origin_region }}">
+
+                <!-- region tag -->
+                {% set badge_class = 'badge-' + r.region|lower|replace(' ', '') %}
+                <div class="region-badge {{ badge_class }}">{{ r.region }}</div>
+
+                <div class="card-top">
+                    <div>
+                        <div class="rc-airline">{{ r.airline_name }}</div>
+                        <div class="rc-flightnum">SKY-{{ r.flight_id }}</div>
+                    </div>
+                    <div class="rc-price">
+                        <div class="from-price">€{{ "%.2f"|format(r.price|float) }}</div>
+                        <div class="from-label">Economy</div>
+                    </div>
+                </div>
+
+                <div class="rc-route">
+                    <div class="rc-city">
+                        <div class="big">{{ r.origin[:3]|upper }}</div>
+                        <div class="small">{{ r.origin }}</div>
+                    </div>
+                    <div class="rc-arrow">
+                        <div>✈</div>
+                        <div class="dots">· · · ·</div>
+                    </div>
+                    <div class="rc-city" style="text-align: right;">
+                        <div class="big">{{ r.destination[:3]|upper }}</div>
+                        <div class="small">{{ r.destination }}</div>
+                    </div>
+                </div>
+
+                <div class="rc-details">
+                    <div class="rc-detail">
+                        <span class="rd-label">From</span>
+                        <span class="rd-val">{{ r.origin_airport }}</span>
+                    </div>
+                    <div class="rc-detail">
+                        <span class="rd-label">Departs</span>
+                        <span class="rd-val">{{ r.departure_time }}</span>
+                    </div>
+                    <div class="rc-detail">
+                        <span class="rd-label">Arrives</span>
+                        <span class="rd-val">{{ r.arrival_time }}</span>
+                    </div>
+                </div>
+
+                <a href="{{ url_for('booking') }}?origin={{ r.origin }}&destination={{ r.destination }}"
+                   class="book-now-btn">
+                    Book This Route →
+                </a>
+            </div>
+            {% endfor %}
+
+            <div class="nothing-found" id="nothing_found" style="display: none;">
+                <span>🔍</span>
+                <p>No routes match that search.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        var activeRegion = 'ALL';
+
+        function setRegion(region, btn) {
+            activeRegion = region;
+            document.querySelectorAll('.filter-tab').forEach(function(t) {
+                t.classList.remove('active');
+            });
+            btn.classList.add('active');
+            filterCards();
+        }
+
+        function filterCards() {
+            var query = document.getElementById('route_search').value.toLowerCase();
+            var cards = document.querySelectorAll('.route-card');
+            var visible = 0;
+
+            cards.forEach(function(card) {
+                var origin = card.dataset.origin.toLowerCase();
+                var dest = card.dataset.dest.toLowerCase();
+                var airline = card.dataset.airline.toLowerCase();
+                var region = card.dataset.region;
+                var originRegion = card.dataset.originRegion;
+
+                var regionMatch = (activeRegion === 'ALL' || region === activeRegion || originRegion === activeRegion);
+                var searchMatch = (!query || origin.includes(query) || dest.includes(query) || airline.includes(query));
+
+                if (regionMatch && searchMatch) {
+                    card.style.display = 'block';
+                    visible++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            document.getElementById('result_count').textContent = visible + (visible === 1 ? ' route' : ' routes');
+            document.getElementById('nothing_found').style.display = visible === 0 ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>
