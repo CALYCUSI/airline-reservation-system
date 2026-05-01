@@ -20,8 +20,7 @@ ticket is generated after every booking.
 2. Install the required packages:
    pip install flask mysql-connector-python werkzeug
 3. Open MySQL Workbench and run these SQL files in order:
-   - fix_tables.sql
-   - fix_all.sql
+   - database setup.sql
 4. Start the app:
    flask --app app run
 5. Open your browser at:
