@@ -2,7 +2,6 @@
 -- SkyFly Airlines - Complete Database Setup
 -- Author: Sona Mariyam
 -- Course: DLBCSPJWD01 - Project Java and Web Development
--- Run this entire file ONCE in MySQL Workbench
 -- ============================================================
 
 CREATE DATABASE IF NOT EXISTS AirlineReservation_01;
@@ -117,8 +116,8 @@ CREATE TABLE Passengers (
 );
 
 -- ============================================================
--- INSERT AIRLINES (same 20 from your original file)
--- ============================================================
+-- INSERT AIRLINES 
+-- ===========================================================
 INSERT INTO Airlines (airline_name, country) VALUES
 ('Lufthansa',          'Germany'),
 ('Emirates',           'UAE'),
@@ -142,7 +141,7 @@ INSERT INTO Airlines (airline_name, country) VALUES
 ('JetBlue',            'USA');
 
 -- ============================================================
--- INSERT AIRPORTS (same 20 from your original file)
+-- INSERT AIRPORTS 
 -- ============================================================
 INSERT INTO Airports (airport_name, city, country) VALUES
 ('Frankfurt Airport',   'Frankfurt',   'Germany'),      -- id 1
@@ -168,12 +167,11 @@ INSERT INTO Airports (airport_name, city, country) VALUES
 
 -- ============================================================
 -- INSERT FLIGHTS
--- original 20 flights kept exactly as you had them
--- then extra flights added so popular routes show
--- multiple airlines when searched
+--  flight details
+-- then extra flights added so popular routes show multiple airlines when searched
 -- ============================================================
 
--- your original 20 flights
+
 INSERT INTO Flights (airline_id, departure_airport, arrival_airport, departure_time, arrival_time, price) VALUES
 (1,  1,  6,  '2026-10-01 10:00:00', '2026-10-01 18:00:00', 500.00),
 (2,  6,  2,  '2026-10-02 09:00:00', '2026-10-02 15:00:00', 450.00),
@@ -232,7 +230,7 @@ INSERT INTO Flights (airline_id, departure_airport, arrival_airport, departure_t
 (9,  20, 13, '2026-10-19 14:00:00', '2026-10-19 17:10:00', 180.00);
 
 -- ============================================================
--- INSERT USERS (same 20 from your original file)
+-- INSERT USERS 
 -- passwords are plain text for demo testing
 -- ============================================================
 INSERT INTO Users (first_name, last_name, email, phone_number, address, password) VALUES
@@ -258,8 +256,8 @@ INSERT INTO Users (first_name, last_name, email, phone_number, address, password
 ('Sara',   'Lang',       'sara.lang@gmail.com',        '+4915226666667', 'Hamburg',   'pass20');
 
 -- ============================================================
--- INSERT BOOKINGS (same 20 from your original file)
--- note: missing columns get their DEFAULT values automatically
+-- INSERT BOOKINGS 
+-- NP: missing columns get their DEFAULT values automatically
 -- ============================================================
 INSERT INTO Bookings (user_id, flight_id, booking_date, seat_number, status) VALUES
 (1,  1,  '2025-09-01', '12A', 'Confirmed'),
@@ -284,7 +282,7 @@ INSERT INTO Bookings (user_id, flight_id, booking_date, seat_number, status) VAL
 (20, 20, '2025-09-20', '32D', 'Confirmed');
 
 -- ============================================================
--- INSERT PAYMENTS (same 20 from your original file)
+-- INSERT PAYMENTS 
 -- ============================================================
 INSERT INTO Payments (booking_id, payment_date, amount, payment_method, payment_status) VALUES
 (1,  '2025-09-01', 500.00, 'Credit Card', 'Completed'),
